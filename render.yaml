@@ -1,0 +1,30 @@
+services:
+  - type: web
+    runtime: node
+    name: app
+    buildCommand: npm install
+    startCommand: npm run start:prod
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PAYMENT_PROVIDER
+        value: stripe
+      - key: BASE_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: COOKIE_SECRET
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_PRICE_ID_FIVEPACK
+        sync: false
+      - key: STRIPE_PRICE_ID_UNLIMITED
+        sync: false
+      - key: MEDIA_PROXY_BASE_URL
+        sync: false
+      - key: MEDIA_PROXY_API_KEY
+        sync: false

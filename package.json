@@ -1,0 +1,34 @@
+{
+  "name": "roast-my-cart",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:prod": "npm run verify:env && npm run migrate && node server.js",
+    "dev": "node server.js",
+    "build": "npm run migrate",
+    "migrate": "node migrate.js",
+    "verify:env": "node scripts/verify-env.js",
+    "verify:payments-db": "node scripts/payment-db-verify.js",
+    "smoke:payment": "node scripts/payment-smoke.js",
+    "smoke:compliance": "node scripts/compliance-smoke.js",
+    "smoke:admin": "node scripts/admin-smoke.js",
+    "verify:foundation": "node verify-foundation.js",
+    "smoke:deploy": "node scripts/deploy-smoke.js",
+    "mvp:gate": "node scripts/mvp-gate.js",
+    "smoke:all": "npm run smoke:payment && npm run smoke:compliance && npm run smoke:admin",
+    "preflight:local": "node scripts/preflight-local.js"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "openai": "^4.77.0",
+    "pg": "^8.11.3",
+    "stripe": "^17.7.0",
+    "validator": "^13.12.0"
+  },
+  "overrides": {
+    "path-to-regexp": "0.1.13"
+  }
+}

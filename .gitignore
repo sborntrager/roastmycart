@@ -1,0 +1,65 @@
+node_modules/
+.env
+.DS_Store
+debug/
+todos/
+shell-snapshots/
+test-fixtures/
+.claude.json
+.claude.json.backup.*
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl
