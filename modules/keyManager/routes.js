@@ -37,7 +37,7 @@ router.post('/', async (req, res) => {
     res.json({ success: true, key_name: cleanName });
   } catch (err) {
     console.error('Upsert key error:', err.message);
-    res.status(500).json({ success: false, message: 'Failed to save key' });
+    res.status(500).json({ success: false, message: err.message || 'Failed to save key' });
   }
 });
 

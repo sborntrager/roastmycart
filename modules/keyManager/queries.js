@@ -11,8 +11,12 @@ const { pool } = require('../db');
 const ALGORITHM = 'aes-256-gcm';
 
 function getEncryptionKey() {
-  const secret = process.env.ENCRYPTION_SECRET;
-  if (!secret) throw new Error('ENCRYPTION_SECRET environment variable not set');
+  // Fallback to COOKIE_SECRET so admin key save works in environments
+  // where ENCRYPTION_SECRET wasn't explicitly configured yet.
+  const secret = process.env.ENCRYPTION_SECRET || process.env.COOKIE_SECRET;
+  if (!secret) {
+    throw new Error('ENCRYPTION_SECRET (or COOKIE_SECRET fallback) environment variable not set');
+  }
   // Derive a stable 32-byte key from the secret string
   return crypto.createHash('sha256').update(secret).digest();
 }
